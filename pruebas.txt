@@ -1,0 +1,19 @@
+
+::group::✅ Passing tests
+✅ cuentas las prácticas salen del horario
+✅ cuentas códigos
+✅ cuentas máximo 3 posiciones
+✅ cuentas versiones
+✅ cuentas todas las mezclas se leen
+✅ el logo pierde el fondo y entrega sus colores
+✅ crear cuenta, club y horario
+✅ pedir entrar y ser aceptado
+✅ el creador por dentro
+✅ de noche, y con letra grande
+✅ letra grande
+✅ borrar la cuenta no deja nada de la persona
+✅ la portada se mueve cuadro a cuadro
+✅ está el dibujo de la cancha
+::endgroup::
+
+🎉 14 tests passed.

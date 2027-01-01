@@ -1,0 +1,8 @@
+Analyzing CourtIQ...                                            
+
+   info • The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart'. Try removing the import directive • lib/logo.dart:2:8 • unnecessary_import
+   info • Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private • lib/logo.dart:18:1 • library_private_types_in_public_api
+   info • The parameter name 'r' doesn't match the name 'routeInformation' in the overridden method. Try changing the name to 'routeInformation' • lib/main.dart:23:57 • avoid_renaming_method_parameters
+   info • The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/services.dart'. Try removing the import directive • test/app_test.dart:3:8 • unnecessary_import
+
+4 issues found. (ran in 11.0s)
