@@ -1,0 +1,7 @@
+Starting: Intent { cmp=cl.courtiq.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: cl.courtiq.app/.MainActivity
+TotalTime: 3630
+WaitTime: 3705
+Complete
