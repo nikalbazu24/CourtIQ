@@ -83,6 +83,7 @@ void _borra(Uint8List d, int n, List<int> c, double tol) {
     if (i >= n) pon(i - n);
     if (i < n * n - n) pon(i + n);
   }
+  if (tol < .05) _orilla(d, v, n, c);
   // Restos sueltos: se queda con las piezas grandes.
   final g = Int32List(n * n), t = [0];
   for (var s = 0; s < n * n; s++) {
@@ -103,6 +104,35 @@ void _borra(Uint8List d, int n, List<int> c, double tol) {
   final mx = t.reduce(math.max);
   for (var i = 0; i < n * n; i++) {
     if (g[i] != 0 ? t[g[i]] < mx * .02 : d[i * 4 + 3] < 40) d[i * 4 + 3] = 0;
+  }
+}
+
+/// La orilla suavizada trae un poco del fondo: se separa para que no quede un borde claro.
+void _orilla(Uint8List d, Uint8List v, int n, List<int> c) {
+  final s = Uint8List.fromList(d);
+  for (var y = 0; y < n; y++) {
+    for (var x = 0; x < n; x++) {
+      final i = y * n + x;
+      if (v[i] == 1 || s[i * 4 + 3] == 0) continue;
+      var cerca = false, mejor = -1, lejos = 0.0;
+      for (var b = -3; b <= 3; b++) {
+        for (var a = -3; a <= 3; a++) {
+          final p = x + a, q = y + b;
+          if (p < 0 || q < 0 || p >= n || q >= n) continue;
+          final j = q * n + p;
+          if (v[j] == 1) { if (a.abs() <= 1 && b.abs() <= 1) cerca = true; continue; }
+          final w = math.pow(s[j * 4] - c[0], 2) + math.pow(s[j * 4 + 1] - c[1], 2) + math.pow(s[j * 4 + 2] - c[2], 2).toDouble();
+          if (w > lejos) { lejos = w; mejor = j; }
+        }
+      }
+      if (!cerca || mejor < 0) continue;
+      var e = 0.0;
+      for (var k = 0; k < 3; k++) { e += (s[i * 4 + k] - c[k]) * (s[mejor * 4 + k] - c[k]); }
+      final al = (e / lejos).clamp(0.0, 1.0);
+      if (al > .97) continue;
+      for (var k = 0; k < 3; k++) { d[i * 4 + k] = s[mejor * 4 + k]; }
+      d[i * 4 + 3] = (al * 255).round();
+    }
   }
 }
 

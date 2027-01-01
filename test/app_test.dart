@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:courtiq/acceso.dart';
 import 'package:courtiq/datos.dart';
+import 'package:courtiq/intro.dart';
 import 'package:courtiq/logo.dart';
 import 'package:courtiq/main.dart';
 import 'package:courtiq/piezas.dart';
@@ -74,7 +75,7 @@ void main() {
     final s = Sesion(MockFirebaseAuth(signedIn: uid != null, mockUser: MockUser(uid: uid ?? 'nuevo', email: 'persona@ejemplo.cl')), f, reloj: () => reloj, avisaError: (e, s) => fail('Error no esperado: $e\n$s'))..modo = modo;
     addTearDown(s.dispose);
     await t.pumpWidget(CourtIQ(s));
-    await espera(t);
+    await (quieto ? espera(t) : espera(t, 2));
     return s;
   }
 
@@ -249,6 +250,7 @@ void main() {
     await toca(t, 'Entrar al club');
     await captura(t, '24_solicitudes');
     await toca(t, 'Aceptar');
+    await captura(t, '24b_aceptada');
     expect(s.miembros.any((m) => m.n == 'Vale'), true);
     expect(s.solicitudes, isEmpty);
     await volver(t);
@@ -292,9 +294,10 @@ void main() {
   });
 
   testWidgets('la portada se mueve cuadro a cuadro', (t) async {
+    Portada.vista = false;
     await abreApp(t, FakeFirebaseFirestore(), quieto: false);
-    for (var i = 0; i < 5; i++) {
-      for (var j = 0; j < 14; j++) { await t.pump(const Duration(milliseconds: 50)); }
+    for (var i = 0; i < 6; i++) {
+      for (var j = 0; j < 8; j++) { await t.pump(const Duration(milliseconds: 50)); }
       await expectLater(find.byType(CourtIQ), matchesGoldenFile('capturas/intro_$i.png'));
     }
   });

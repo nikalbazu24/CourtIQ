@@ -145,12 +145,14 @@ class PintaIntro extends CustomPainter {
 class Portada extends StatefulWidget {
   const Portada({super.key, required this.nuevo, required this.tengo});
   final VoidCallback nuevo, tengo;
+
+  /// La animación completa se ve una vez por apertura; después, tocando la portada.
+  static bool vista = false;
   @override
   State<Portada> createState() => _PortadaE();
 }
 
 class _PortadaE extends State<Portada> with SingleTickerProviderStateMixin {
-  static bool vista = false;
   static ui.FragmentProgram? prog;
   ui.FragmentShader? sh;
   late final Ticker tk = createTicker(_pasa);
@@ -168,8 +170,8 @@ class _PortadaE extends State<Portada> with SingleTickerProviderStateMixin {
     try { prog ??= await ui.FragmentProgram.fromAsset('shaders/balon.frag'); sh = prog!.fragmentShader(); } catch (_) { /* sin él se dibuja un balón simple */ }
     if (!mounted) return;
     setState(() => lista = true);
-    if (quieto(context) || vista) { setState(() => t = finIntro); } else { tk.start(); }
-    vista = true;
+    if (quieto(context) || Portada.vista) { setState(() => t = finIntro); } else { tk.start(); }
+    Portada.vista = true;
   }
 
   Duration? _ult;
