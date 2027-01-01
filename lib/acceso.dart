@@ -313,7 +313,7 @@ class _CodigoE extends State<Codigo> with Espera {
       ctl.text = Sesion.conGuion(Sesion.limpia(x));
       await _busca();
     }),
-    Campo('O escribe el código', ctl: ctl, ej: 'ABC-234', max: 60, mayus: TextCapitalization.characters, sigue: TextInputAction.done),
+    Campo('O escribe el código', ctl: ctl, ej: 'ABC-234', max: 60, mayus: TextCapitalization.characters, sigue: TextInputAction.done, al: (_) { if (mal != null) setState(() => mal = null); }),
     aviso,
     Boton('Buscar mi club', carga: carga, al: _busca),
     const Parrafo('El código solo sirve para pedir entrar. El creador del club acepta a cada persona.'),

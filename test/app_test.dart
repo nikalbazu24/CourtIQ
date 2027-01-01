@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -38,7 +39,7 @@ Future<Uint8List> logoDePrueba() async {
 Future<FakeFirebaseFirestore> clubArmado({Uint8List? logo, int gente = 9}) async {
   final f = FakeFirebaseFirestore(), c = f.collection('clubs').doc('c1');
   final s = Sesion(MockFirebaseAuth(), f);
-  await c.set({'n': 'Halcones', 'creador': 'cre', 'eq': ['Adulto'], 'mez': {'a': '#C8102E', 'b': '#F2B705', 'k': 'deg'}, 'logo': '', 'cod': 'ABC234'});
+  await c.set({'n': 'Halcones', 'creador': 'cre', 'eq': ['Adulto'], 'mez': {'a': '#C8102E', 'b': '#F2B705', 'k': 'deg'}, 'logo': logo == null ? '' : base64Encode(logo), 'cod': 'ABC234'});
   await f.collection('codigos').doc('ABC234').set({'c': 'c1', 'n': 'Halcones', 'eq': ['Adulto'], 'vence': Timestamp.fromDate(reloj.add(const Duration(days: 6)))});
   const n = ['Nico', 'Cata', 'Benja', 'Mati', 'Javi', 'Pau', 'Seba', 'Anto', 'Dani'];
   for (var i = 0; i < gente; i++) {
@@ -89,6 +90,13 @@ void main() {
       await t.pump();
     }
     await t.tap(find.text(s).hitTestable().last);
+    await espera(t);
+  }
+
+  Future<void> volver(WidgetTester t) async {
+    final l = find.byWidgetPredicate((w) => w is BotonRedondo && w.nombre == 'Volver');
+    await t.scrollUntilVisible(l.last, -200, scrollable: find.byType(Scrollable).hitTestable().first);
+    await t.tap(l.hitTestable().last);
     await espera(t);
   }
 
@@ -186,9 +194,8 @@ void main() {
     await captura(t, '09_club_nuevo');
     await toca(t, 'Invita a tu equipo');
     await captura(t, '10_acceso');
-    await t.pageBack();
-    await espera(t);
-  }, skip: false);
+    await volver(t);
+  });
 
   testWidgets('pedir entrar y ser aceptado', (t) async {
     final f = (await t.runAsync(clubArmado))!;
@@ -244,8 +251,7 @@ void main() {
     await toca(t, 'Aceptar');
     expect(s.miembros.any((m) => m.n == 'Vale'), true);
     expect(s.solicitudes, isEmpty);
-    await t.tap(find.bySemanticsLabel('Volver').hitTestable().last);
-    await espera(t);
+    await volver(t);
     await toca(t, 'Permisos');
     await captura(t, '25_permisos');
     await toca(t, 'Cata');
@@ -256,11 +262,14 @@ void main() {
   });
 
   testWidgets('de noche, y con letra grande', (t) async {
-    final f = (await t.runAsync(clubArmado))!;
+    final f = (await t.runAsync(() async => clubArmado(logo: (await armaLogo(await abreLogo(await logoDePrueba()), const EncuadreLogo())).fin)))!;
     await abreApp(t, f, uid: 'cre', modo: ThemeMode.dark);
     await captura(t, '30_noche');
     await toca(t, 'Perfil');
     await captura(t, '31_perfil_noche');
+    await toca(t, 'Gestión');
+    await toca(t, 'Logo y colores');
+    await captura(t, '34_logo_noche');
   });
   testWidgets('letra grande', (t) async {
     final f = (await t.runAsync(clubArmado))!;

@@ -72,7 +72,7 @@ class _CourtIQE extends State<CourtIQ> {
       if (f != Fase.cargando) nav.currentState?.popUntil((r) => r.isFirst);
       _enlace();
       final c = nav.currentContext;
-      if (c != null && c.mounted && f == Fase.dentro && v == Fase.espera) avisa(c, 'Te aceptaron. Ya eres del club');
+      if (c != null && c.mounted && f == Fase.dentro && v == Fase.espera) avisa(c, 'Te aceptaron. Ya eres del club', en: nav.currentState?.overlay);
     });
   }
 

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
+import 'figuras.dart';
 import 'tema.dart';
 
 /// Portada con profundidad: el balón cae por el aro y rebota hacia ti; cada bote levanta una capa.
@@ -160,7 +161,7 @@ class _PortadaE extends State<Portada> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _carga();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _carga());
   }
 
   Future<void> _carga() async {
@@ -205,7 +206,7 @@ class _PortadaE extends State<Portada> with SingleTickerProviderStateMixin {
         boxShadow: [BoxShadow(offset: const Offset(0, 4), color: fuerte ? const Color(0xFF05060A) : const Color(0xFFB9A08A)), const BoxShadow(offset: Offset(0, 13), blurRadius: 22, color: Color(0x663C1400))],
       ),
       child: fuerte
-          ? Row(children: [Expanded(child: Text(n, style: texto(17, blanco, fuerte: true))), Container(width: 43, height: 43, decoration: const BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [blanco, Color(0xFFD9DEEA)])), child: const Icon(Icons.chevron_right, color: tintaOscura, size: 26))])
+          ? Row(children: [Expanded(child: Text(n, style: texto(17, blanco, fuerte: true))), Container(width: 43, height: 43, decoration: const BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [blanco, Color(0xFFD9DEEA)])), child: const Center(child: Icono('next', color: tintaOscura, tam: 21, grosor: 2.6)))])
           : Padding(padding: const EdgeInsets.only(right: 9), child: Text(n, style: texto(15.5, tintaOscura, fuerte: true))),
     )));
 

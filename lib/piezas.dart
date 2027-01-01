@@ -376,7 +376,7 @@ class Mosaicos extends StatelessWidget {
 
 /// Aviso corto que aparece sobre la barra.
 OverlayEntry? _aviso;
-void avisa(BuildContext c, String s) {
+void avisa(BuildContext c, String s, {OverlayState? en}) {
   _aviso?.remove();
   final t = Tema.of(c), red = quieto(c);
   late final OverlayEntry e;
@@ -389,7 +389,7 @@ void avisa(BuildContext c, String s) {
           child: Text(s, textAlign: TextAlign.center, style: texto(14, t.enBoton, fuerte: true, alto: 1.3).copyWith(decoration: TextDecoration.none)))),
     ))),
   ));
-  Overlay.of(c, rootOverlay: true).insert(e);
+  (en ?? Overlay.of(c, rootOverlay: true)).insert(e);
   _aviso = e;
   Future.delayed(const Duration(milliseconds: 2800), () { if (_aviso == e) { e.remove(); _aviso = null; } });
 }

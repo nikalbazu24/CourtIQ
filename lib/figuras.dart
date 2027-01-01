@@ -144,7 +144,7 @@ class _PintaAnillo extends CustomPainter {
       final b = Paint()..color = t.ribete..style = PaintingStyle.stroke;
       k.save(); k.clipPath(_camiseta);
       k.drawPath(trazo('M148 86C152 106 202 106 206 86'), b..strokeWidth = 9);
-      k.drawPath(trazo('M142 134V222M212 134V222'), b..strokeWidth = 8);
+      k.drawPath(trazo('M150.5 128V222M203.5 128V222'), b..strokeWidth = 4.5);
       k.restore();
       _letras(k, nombre, const Offset(177, 120), math.min(14, 116 / math.max(5, nombre.length)), t);
       _letras(k, numero, const Offset(177, 166), numero.length > 1 ? 46 : 54, t);
