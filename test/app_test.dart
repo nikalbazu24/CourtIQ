@@ -261,6 +261,7 @@ void main() {
     await toca(t, 'Invitar gente');
     await toca(t, 'Guardar');
     expect(s.miembros.firstWhere((m) => m.n == 'Cata').k, ['miem']);
+    await espera(t, 14); // que se vaya el aviso
   });
 
   testWidgets('de noche, y con letra grande', (t) async {
