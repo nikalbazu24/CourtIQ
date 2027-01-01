@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Configuracion de Firebase: va como secreto de Actions
+google-services.json
+GoogleService-Info.plist
+node_modules/
+test/failures/
+test/capturas/
+salida/

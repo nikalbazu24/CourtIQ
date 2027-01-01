@@ -1,5 +1,5 @@
 name: courtiq
-description: "A new Flutter project."
+description: "CourtIQ: entrena, conecta, evoluciona."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -13,11 +13,11 @@ dependencies:
   firebase_crashlytics: ^6.2.0
   flutter:
     sdk: flutter
+  flutter_svg: ^2.2.0
+  google_sign_in: ^7.2.0
   image_picker: ^1.2.4
   material_ui: ^1.1.0
   mobile_scanner: ^7.5.1
-  package_info_plus: ^10.2.2
-  path_provider: ^2.1.7
   qr_flutter: ^4.1.0
   share_plus: ^13.3.1
   shared_preferences: ^2.5.6
@@ -32,3 +32,22 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/dibujos/
+  shaders:
+    - shaders/balon.frag
+  fonts:
+    - family: Lexend
+      fonts:
+        - asset: assets/letras/Lexend-700.ttf
+          weight: 700
+        - asset: assets/letras/Lexend-800.ttf
+          weight: 800
+    - family: Figtree
+      fonts:
+        - asset: assets/letras/Figtree-500.ttf
+          weight: 500
+        - asset: assets/letras/Figtree-700.ttf
+          weight: 700
+        - asset: assets/letras/Figtree-800.ttf
+          weight: 800

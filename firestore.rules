@@ -1,0 +1,105 @@
+rules_version = '2';
+// Quien puede ver y cambiar cada cosa. Lo decide el servidor, no la app.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function yo() { return request.auth.uid; }
+    function con() { return request.auth != null; }
+    function ruta(c) { return /databases/$(db)/documents/clubs/$(c); }
+    function esCreador(c) { return con() && get(ruta(c)).data.creador == yo(); }
+    function esMiembro(c) { return con() && exists(/databases/$(db)/documents/clubs/$(c)/miembros/$(yo())); }
+    function puede(c, llave) {
+      return esCreador(c) || (esMiembro(c) && llave in get(/databases/$(db)/documents/clubs/$(c)/miembros/$(yo())).data.k);
+    }
+    function texto(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function lista(v, max) { return v is list && v.size() <= max; }
+    function color(v) { return v is string && v.matches('^#[0-9A-Fa-f]{6}$'); }
+    function mezcla(m) { return m.keys().hasOnly(['a', 'b', 'k']) && color(m.a) && color(m.b) && m.k in ['deg', 'mit', 'fra', 'rib']; }
+    // Nombre deportivo, numero y hasta 3 posiciones.
+    function ficha(d) {
+      return texto(d.n, 1, 12) && d.d is string && d.d.matches('^[0-9]{0,2}$') && lista(d.ps, 3)
+        && d.ps.toSet().hasOnly(['Base', 'Escolta', 'Alero', 'Ala-pívot', 'Pívot'].toSet());
+    }
+    function cambia(campos) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(campos); }
+
+    // El perfil privado: solo su dueño.
+    match /users/{uid} {
+      allow get, delete: if con() && uid == yo();
+      allow create, update: if con() && uid == yo() && ficha(request.resource.data)
+        && request.resource.data.keys().hasOnly(['n', 'd', 'ps', 'r', 'edad', 'clubes', 'act', 'f'])
+        && request.resource.data.r in ['jug', 'pro', 'apo'] && request.resource.data.edad in ['adulto', 'menor']
+        && request.resource.data.clubes is map && request.resource.data.clubes.size() <= 20;
+    }
+    function adulto() { return get(/databases/$(db)/documents/users/$(yo())).data.edad == 'adulto'; }
+
+    match /clubs/{c} {
+      allow get: if con() && (esMiembro(c) || resource.data.creador == yo());
+      allow create: if con() && adulto() && request.resource.data.creador == yo() && club(request.resource.data);
+      // El logo y el nombre, solo el creador. Con la llave de colores, solo la mezcla.
+      allow update: if con() && club(request.resource.data) && request.resource.data.creador == resource.data.creador
+        && ((resource.data.creador == yo() && cambia(['n', 'eq', 'mez', 'logo', 'cod'])) || (puede(c, 'ajus') && cambia(['mez'])));
+      allow delete: if con() && resource.data.creador == yo();
+      function club(d) {
+        return d.keys().hasOnly(['n', 'creador', 'eq', 'mez', 'logo', 'cod', 'f']) && texto(d.n, 1, 24) && lista(d.eq, 8) && d.eq.size() > 0
+          && mezcla(d.mez) && texto(d.logo, 0, 700000) && texto(d.cod, 0, 6);
+      }
+
+      match /miembros/{uid} {
+        allow get: if con() && (uid == yo() || esMiembro(c) || esCreador(c));
+        allow list: if esMiembro(c);
+        // Al crear el club entra su creador; a los demas los entra el creador, y solo si pidieron entrar.
+        allow create: if con() && ficha(request.resource.data) && request.resource.data.k.size() == 0
+          && request.resource.data.keys().hasOnly(['n', 'd', 'ps', 'r', 'eq', 'k', 'f']) && lista(request.resource.data.eq, 8)
+          && ((uid == yo() && getAfter(ruta(c)).data.creador == yo())
+            || (esCreador(c) && pedida(uid).est == 'pide' && pedida(uid).n == request.resource.data.n
+              && pedida(uid).r == request.resource.data.r && request.resource.data.eq == [pedida(uid).eqp]));
+        allow update: if con() && ficha(request.resource.data)
+          && ((uid == yo() && cambia(['n', 'd', 'ps']))
+            || (esCreador(c) && cambia(['k', 'eq']) && lista(request.resource.data.eq, 8)
+              && request.resource.data.k.toSet().hasOnly(['agenda', 'miem', 'ajus'].toSet())));
+        allow delete: if con() && (esCreador(c) || uid == yo());
+        function pedida(u) { return get(/databases/$(db)/documents/clubs/$(c)/solicitudes/$(u)).data; }
+      }
+
+      match /solicitudes/{uid} {
+        allow get: if con() && (uid == yo() || esCreador(c));
+        allow list: if esCreador(c);
+        allow create, update: if (con() && uid == yo() && adulto() && !esMiembro(c) && pide(request.resource.data))
+          || (esCreador(c) && resource != null && cambia(['est']) && request.resource.data.est == 'no');
+        allow delete: if con() && (uid == yo() || esCreador(c));
+        function pide(d) {
+          return d.keys().hasOnly(['n', 'd', 'ps', 'r', 'eqp', 'cod', 'est', 'f']) && ficha(d) && d.est == 'pide' && d.r in ['jug', 'pro', 'apo']
+            && codigo(d.cod).c == c && codigo(d.cod).vence > request.time && d.eqp in codigo(d.cod).eq;
+        }
+        function codigo(k) { return get(/databases/$(db)/documents/codigos/$(k)).data; }
+      }
+
+      match /horarios/{eq} {
+        allow read: if esMiembro(c);
+        allow create, update: if puede(c, 'agenda') && request.resource.data.keys().hasOnly(['dias', 'rep', 'lug', 'desde'])
+          && request.resource.data.dias is map && request.resource.data.dias.size() <= 7
+          && request.resource.data.rep in ['semana', 'dos', 'una'] && texto(request.resource.data.lug, 0, 40);
+        allow delete: if puede(c, 'agenda');
+      }
+
+      match /actividades/{a} {
+        allow read: if esMiembro(c);
+        allow create, update: if puede(c, 'agenda') && request.resource.data.keys().hasOnly(['eq', 'sus', 'f']) && request.resource.data.sus is bool;
+        allow delete: if puede(c, 'agenda');
+        match /respuestas/{uid} {
+          allow read: if esMiembro(c);
+          // Cada persona responde por si misma. No se guarda el motivo.
+          allow create, update: if esMiembro(c) && uid == yo() && request.resource.data.keys().hasOnly(['v', 'f']) && request.resource.data.v in ['si', 'no'];
+          allow delete: if con() && (uid == yo() || esCreador(c));
+        }
+      }
+    }
+
+    // El codigo solo sirve para pedir entrar: se lee de a uno y nadie puede listarlos.
+    match /codigos/{k} {
+      allow get: if con();
+      allow create: if con() && k.matches('^[A-Z0-9]{6}$') && request.resource.data.keys().hasOnly(['c', 'n', 'eq', 'vence'])
+        && getAfter(ruta(request.resource.data.c)).data.creador == yo() && request.resource.data.vence < request.time + duration.value(8, 'd');
+      allow delete: if con() && get(ruta(resource.data.c)).data.creador == yo();
+    }
+  }
+}

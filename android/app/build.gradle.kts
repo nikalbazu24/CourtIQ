@@ -1,11 +1,19 @@
 plugins {
     id("com.android.application")
+    id("com.google.gms.google-services") apply false
+    id("com.google.firebase.crashlytics") apply false
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Firebase se conecta cuando esta el archivo del proyecto.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+}
+
 android {
-    namespace = "cl.courtiq.courtiq"
+    namespace = "cl.courtiq.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +23,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "cl.courtiq.courtiq"
+        applicationId = "cl.courtiq.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -29,11 +36,19 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        // Firma de prueba: esta en el repositorio a proposito. La version de tienda lleva otra, privada.
+        create("prueba") {
+            storeFile = file("prueba.jks")
+            storePassword = "courtiq-prueba"
+            keyAlias = "prueba"
+            keyPassword = "courtiq-prueba"
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("prueba")
         }
     }
 }
