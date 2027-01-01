@@ -108,7 +108,8 @@ class PintaIntro extends CustomPainter {
     c.restore();
     // Cada bote levanta una capa.
     for (var i = 0; i < 3; i++) {
-      final (ly, r, col, p, n) = _capas[i], u = ((t - n + (i > 0 ? .28 : .35)) / .62).clamp(0.0, 1.0);
+      final (ly, r, col, p, n) = _capas[i];
+      final u = ((t - n + (i > 0 ? .28 : .35)) / .62).clamp(0.0, 1.0);
       if (u <= 0) continue;
       final q = u == 1 ? 1.0 : 1 - math.pow(1 - u, 3) * (1 + .55 * math.sin(u * 6.2) * (1 - u)), dy = (1 - q) * (470 - i * 60);
       final o = Offset(195 - mx * p, ly + dy - my * p * .5);
