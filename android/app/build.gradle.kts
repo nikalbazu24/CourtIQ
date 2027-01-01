@@ -37,8 +37,8 @@ android {
     }
 
     signingConfigs {
-        // Firma de prueba: esta en el repositorio a proposito. La version de tienda lleva otra, privada.
-        create("prueba") {
+        // Firma de prueba: el archivo llega como secreto de Actions (FIRMA). La version de tienda lleva otra.
+        if (file("prueba.jks").exists()) create("prueba") {
             storeFile = file("prueba.jks")
             storePassword = "courtiq-prueba"
             keyAlias = "prueba"
@@ -48,7 +48,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("prueba")
+            signingConfig = signingConfigs.findByName("prueba") ?: signingConfigs.getByName("debug")
         }
     }
 }

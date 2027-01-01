@@ -47,13 +47,16 @@ jobs:
       - name: Armar el APK
         env:
           GS: ${{ secrets.GOOGLE_SERVICES }}
+          FIRMA: ${{ secrets.FIRMA }}
         run: |
           set -o pipefail
+          if [ -n "$FIRMA" ]; then printf '%s' "$FIRMA" | base64 -di > android/app/prueba.jks; fi
           if [ -n "$GS" ]; then printf '%s' "$GS" > android/app/google-services.json; echo si > salida/firebase.txt; else echo no > salida/firebase.txt; fi
           V=$(sed -n 's/^version: \([0-9.]*\)+.*/\1/p' pubspec.yaml)
           flutter build apk --release --dart-define=VERSION=$V 2>&1 | tail -150 | tee salida/apk.txt
           cp build/app/outputs/flutter-apk/app-release.apk CourtIQ-$V.apk
           ls -l CourtIQ-$V.apk | tee -a salida/apk.txt
+          $(ls -d $ANDROID_HOME/build-tools/* | tail -1)/apksigner verify --print-certs CourtIQ-$V.apk | grep SHA-1 | tee salida/firma.txt
           echo "V=$V" >> "$GITHUB_ENV"
       - if: always()
         env: { TOKEN: "${{ github.token }}" }
@@ -96,6 +99,7 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}", GS: "${{ secrets.GOOGLE_SERVICES }}" }
         run: |
           [ -n "$GS" ] || { echo "Falta el secreto GOOGLE_SERVICES"; exit 1; }
+          $(ls -d $ANDROID_HOME/build-tools/* | tail -1)/apksigner verify --print-certs CourtIQ-*.apk | grep -q e82be92cd6834ec11f9e93af4498fff7a3b9e829 || { echo "Falta la firma (secreto FIRMA)"; exit 1; }
           V=$(ls CourtIQ-*.apk | sed 's/CourtIQ-\(.*\)\.apk/\1/')
           gh release view "v$V" >/dev/null 2>&1 && { echo "v$V ya esta publicada"; exit 0; }
           gh release create "v$V" "CourtIQ-$V.apk" --target "$GITHUB_SHA" --title "CourtIQ $V" --notes-file NOVEDADES.md
