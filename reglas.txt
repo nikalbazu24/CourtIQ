@@ -1,0 +1,175 @@
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn deprecated json-ptr@3.1.1: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[36m[1mi  emulators:[22m[39m Starting emulators: firestore
+[36m[1mi  emulators:[22m[39m Detected demo project ID "demo-courtiq", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  firestore:[22m[39m downloading cloud-firestore-emulator-v1.23.0.jar...
+
+[36m[1mi  firestore:[22m[39m Firestore Emulator logging to [1mfirestore-debug.log[22m
+[32m[1m✔  firestore:[22m[39m Firestore Emulator was started in standard edition.
+[32m[1m✔  firestore:[22m[39m Firestore Emulator UI websocket is running on 9150.
+[36m[1mi [22m[39m Running script: [1mcd test/reglas && npm test[22m
+
+> test
+> node --test reglas.test.js
+
+TAP version 13
+# [2027-01-01T01:05:22.061Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317a6c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L27
+# [2027-01-01T01:05:22.091Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317a6d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L27
+# [2027-01-01T01:05:22.115Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317a6e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L27
+# Subtest: perfil: cada persona solo ve y cambia el suyo
+ok 1 - perfil: cada persona solo ve y cambia el suyo
+  ---
+  duration_ms: 1884.068956
+  type: 'test'
+  ...
+# [2027-01-01T01:05:22.433Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317a78 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L100
+# [2027-01-01T01:05:22.472Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317a79 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L36
+# [2027-01-01T01:05:22.512Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317a7a error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+# Subtest: crear club: cualquiera mayor de edad, a su nombre
+ok 2 - crear club: cualquiera mayor de edad, a su nombre
+  ---
+  duration_ms: 376.73395
+  type: 'test'
+  ...
+# Subtest: quien no es del club no ve nada adentro
+ok 3 - quien no es del club no ve nada adentro
+  ---
+  duration_ms: 434.973441
+  type: 'test'
+  ...
+# [2027-01-01T01:05:23.162Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317a99 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L100
+# [2027-01-01T01:05:23.177Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317a9a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L102
+# Subtest: codigos: se leen de a uno, nadie los lista, solo el creador los cambia
+ok 4 - codigos: se leen de a uno, nadie los lista, solo el creador los cambia
+  ---
+  duration_ms: 253.27688
+  type: 'test'
+  ...
+# [2027-01-01T01:05:23.379Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317aa3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# Null value error. for 'create' @ L66
+# [2027-01-01T01:05:23.394Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317aa4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L66
+# [2027-01-01T01:05:23.405Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317aa5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L66
+# [2027-01-01T01:05:23.416Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317aa6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L66
+# [2027-01-01T01:05:23.424Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317aa7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L66
+# [2027-01-01T01:05:23.453Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317aa8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L66
+# Subtest: pedir entrar: con codigo vigente y siendo mayor de edad
+ok 5 - pedir entrar: con codigo vigente y siendo mayor de edad
+  ---
+  duration_ms: 327.246325
+  type: 'test'
+  ...
+# [2027-01-01T01:05:23.675Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ab5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# Null value error. for 'create' @ L50
+# [2027-01-01T01:05:23.711Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ab7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L50
+# [2027-01-01T01:05:23.732Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ab8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L50
+# [2027-01-01T01:05:23.750Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ab9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L50
+# [2027-01-01T01:05:23.782Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317aba error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L50
+# Subtest: solo el creador acepta, y solo a quien pidio
+ok 6 - solo el creador acepta, y solo a quien pidio
+  ---
+  duration_ms: 292.719734
+  type: 'test'
+  ...
+# [2027-01-01T01:05:24.032Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ac5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L66
+# [2027-01-01T01:05:24.064Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ac7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L50
+# Subtest: rechazado: no puede aceptarse solo, pero puede volver a pedir
+ok 7 - rechazado: no puede aceptarse solo, pero puede volver a pedir
+  ---
+  duration_ms: 247.862843
+  type: 'test'
+  ...
+# [2027-01-01T01:05:24.237Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ad1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L38
+# [2027-01-01T01:05:24.253Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ad2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L38
+# [2027-01-01T01:05:24.268Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ad3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L38
+# [2027-01-01T01:05:24.285Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ad4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L38
+# [2027-01-01T01:05:24.299Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ad5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L38
+# [2027-01-01T01:05:24.318Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ad6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L38
+# Subtest: logo solo del creador; colores tambien con la llave
+ok 8 - logo solo del creador; colores tambien con la llave
+  ---
+  duration_ms: 248.269187
+  type: 'test'
+  ...
+# [2027-01-01T01:05:24.449Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ade error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L55
+# [2027-01-01T01:05:24.464Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317adf error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L55
+# [2027-01-01T01:05:24.482Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ae0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L55
+# [2027-01-01T01:05:24.496Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ae1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L55
+# [2027-01-01T01:05:24.541Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317ae4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L59
+# Subtest: permisos: nadie se los da solo
+ok 9 - permisos: nadie se los da solo
+  ---
+  duration_ms: 249.053331
+  type: 'test'
+  ...
+# [2027-01-01T01:05:24.696Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317aee error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L78
+# [2027-01-01T01:05:24.747Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317af1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L86
+# [2027-01-01T01:05:24.799Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317af4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L91
+# [2027-01-01T01:05:24.811Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317af5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L91
+# [2027-01-01T01:05:24.829Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317af6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L91
+# [2027-01-01T01:05:24.842Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317af7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L91
+# Subtest: practicas: con la llave; cada uno responde por si mismo
+ok 10 - practicas: con la llave; cada uno responde por si mismo
+  ---
+  duration_ms: 289.490312
+  type: 'test'
+  ...
+# [2027-01-01T01:05:24.989Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7d317b00 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L40
+# Subtest: borrar el club: solo el creador
+ok 11 - borrar el club: solo el creador
+  ---
+  duration_ms: 177.477861
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5008.381247
+[32m[1m✔ [22m[39m Script exited successfully (code 0)
+[36m[1mi  emulators:[22m[39m Shutting down emulators.
+[36m[1mi  firestore:[22m[39m Stopping Firestore Emulator
+[36m[1mi  hub:[22m[39m Stopping emulator hub
+[36m[1mi  logging:[22m[39m Stopping Logging Emulator
