@@ -48,11 +48,13 @@ class CourtIQ extends StatefulWidget {
 
 class _CourtIQE extends State<CourtIQ> {
   final nav = GlobalKey<NavigatorState>();
-  late Fase antes = widget.s.fase;
+  late Fase antes;
   String? cidAntes;
   @override
   void initState() {
     super.initState();
+    antes = widget.s.fase;
+    cidAntes = widget.s.perfil?.act;
     widget.s.addListener(_cambio);
     widget.enlaces?.codigo.addListener(_enlace);
     WidgetsBinding.instance.addPostFrameCallback((_) => _enlace());
