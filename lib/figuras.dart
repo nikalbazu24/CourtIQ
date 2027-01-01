@@ -78,9 +78,14 @@ final _camiseta = trazo('M148 86L118 102L126 140L142 134V222H212V134L228 140L236
 final _pelota = trazo('M177 123V177M150 150H204M158 131C169 142 169 158 158 169M196 131C185 142 185 158 196 169');
 final _llave = trazo('M177 92A30 30 0 1 0 177 152A30 30 0 1 0 177 92ZM177 110A12 12 0 1 1 177 134A12 12 0 1 1 177 110ZM168 148H186V218H168ZM186 176H206V190H186ZM186 200H200V214H186Z')..fillType = PathFillType.evenOdd;
 
-void _relleno(Canvas k, Path p, Tono t) {
+final _cuello = Path.combine(PathOperation.difference, Path()..addRect(const Rect.fromLTWH(0, 0, 354, 292)), trazo('M147 70V86C151 107 203 107 207 86V70Z'));
+
+void _relleno(Canvas k, Path p, Tono t, {bool cuello = false}) {
   final r = p.getBounds(), m = t.mez;
+  k.save();
+  if (cuello) k.clipPath(_cuello);
   k.drawPath(p.shift(const Offset(4, 6)), Paint()..color = t.sombra);
+  k.restore();
   Shader g(List<Color> c, List<double> s, [Alignment a = Alignment.topLeft, Alignment b = Alignment.bottomRight]) =>
       LinearGradient(begin: a, end: b, colors: c, stops: s).createShader(r);
   if (m == null) {
@@ -140,7 +145,7 @@ class _PintaAnillo extends CustomPainter {
     k.translate(0, -34 * (1 - f));
     if (fig == 'camiseta') {
       k.translate(177, 154); k.scale(1.24); k.translate(-177, -154);
-      _relleno(k, _camiseta, t);
+      _relleno(k, _camiseta, t, cuello: true);
       final b = Paint()..color = t.ribete..style = PaintingStyle.stroke;
       k.save(); k.clipPath(_camiseta);
       k.drawPath(trazo('M148 86C152 106 202 106 206 86'), b..strokeWidth = 9);

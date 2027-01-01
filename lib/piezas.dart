@@ -59,7 +59,7 @@ class Pantalla extends StatelessWidget {
   @override
   Widget build(BuildContext c) {
     final t = Tema.of(c), h = hijos.whereType<Widget>().toList();
-    return Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(value: barras(t.noche), child: Scaffold(
       backgroundColor: t.fondo,
       body: SafeArea(
         bottom: false,
@@ -86,7 +86,7 @@ class Pantalla extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: fin,
-    );
+    ));
   }
 }
 

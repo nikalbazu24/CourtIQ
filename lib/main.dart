@@ -94,7 +94,7 @@ class _CourtIQE extends State<CourtIQ> {
     builder: (c, h) {
       final no = Theme.of(c).brightness == Brightness.dark, m = MediaQuery.of(c);
       return AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle(statusBarColor: Colors.transparent, systemNavigationBarColor: Colors.transparent, statusBarIconBrightness: no || widget.s.fase == Fase.fuera ? Brightness.light : Brightness.dark, statusBarBrightness: no ? Brightness.dark : Brightness.light, systemNavigationBarIconBrightness: no ? Brightness.light : Brightness.dark),
+        value: barras(no),
         child: MediaQuery(data: m.copyWith(textScaler: m.textScaler.clamp(maxScaleFactor: 1.6)), child: Tema(tono: Tono.de(widget.s.club?.mez, no), child: h!)),
       );
     },

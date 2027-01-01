@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 import 'figuras.dart';
 import 'tema.dart';
@@ -80,7 +81,7 @@ class PintaIntro extends CustomPainter {
     c.drawRect(todo, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment(0, .4), colors: [Color(0xFF0F2F86), Color(0xFF2259DA), Color(0xFF6FA2FF)], stops: [0, .55, 1]).createShader(todo));
     c.translate(w / 2, h); c.scale(e); c.translate(-195, -844);
     const sol = Offset(195, 470);
-    c.drawCircle(sol, 330, Paint()..shader = const RadialGradient(colors: [Color(0x8CFFE2AA), Color(0x4096BEFF), Color(0x0096BEFF)], stops: [0, .5, 1]).createShader(Rect.fromCircle(center: sol, radius: 330)));
+    c.drawRect(Rect.fromCircle(center: sol, radius: 330), Paint()..shader = const RadialGradient(colors: [Color(0x8CFFE2AA), Color(0x4096BEFF), Color(0x0096BEFF)], stops: [0, .5, 1]).createShader(Rect.fromCircle(center: sol, radius: 330)));
     final b = _balon(t);
     // Aro al fondo.
     c.save(); c.translate(-mx * 3, -my * 2);
@@ -212,7 +213,7 @@ class _PortadaE extends State<Portada> with SingleTickerProviderStateMixin {
           : Padding(padding: const EdgeInsets.only(right: 9), child: Text(n, style: texto(15.5, tintaOscura, fuerte: true))),
     )));
 
-    return Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(value: barras(true), child: Scaffold(
       backgroundColor: const Color(0xFF1B47B0),
       body: !lista ? null : Listener(
         onPointerMove: (e) => _mira(e.position, s), onPointerHover: (e) => _mira(e.position, s), onPointerUp: (_) { mo = Offset.zero; _anda(); },
@@ -231,6 +232,6 @@ class _PortadaE extends State<Portada> with SingleTickerProviderStateMixin {
           ]))))))),
         ]),
       ),
-    );
+    ));
   }
 }

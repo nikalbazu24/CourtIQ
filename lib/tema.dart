@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 /// Cálculo de color: de los dos colores del club salen todos los tonos de la app, con contraste revisado.
@@ -104,6 +105,11 @@ class Tono {
     );
   }
 }
+
+/// Íconos de la barra del teléfono: claros sobre fondo oscuro y al revés.
+SystemUiOverlayStyle barras(bool oscuro) => SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent, systemNavigationBarColor: Colors.transparent, statusBarIconBrightness: oscuro ? Brightness.light : Brightness.dark,
+    statusBarBrightness: oscuro ? Brightness.dark : Brightness.light, systemNavigationBarIconBrightness: oscuro ? Brightness.light : Brightness.dark);
 
 class Tema extends InheritedWidget {
   const Tema({super.key, required this.tono, required super.child});
